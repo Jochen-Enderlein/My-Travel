@@ -1,0 +1,14 @@
+services:
+  my-travel:
+    build: .
+    ports:
+      # Bound to localhost only — nginx (on the same host) reverse-proxies
+      # to this port; it must not be reachable directly from the internet,
+      # since that would bypass nginx's TLS termination and Basic Auth.
+      - "127.0.0.1:8081:3000"
+    volumes:
+      - my-travel-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  my-travel-data:
